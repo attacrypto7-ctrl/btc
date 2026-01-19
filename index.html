@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Secure Verification</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#020617,#020617,#0f172a);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.box {
+  background: #020617;
+  padding: 35px;
+  border-radius: 14px;
+  text-align: center;
+  width: 650px;
+  box-shadow: 0 0 40px rgba(56,189,248,0.15);
+}
+
+button {
+  padding: 12px 30px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+.progress {
+  width: 100%;
+  background: #1e293b;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-top: 25px;
+  display: none;
+}
+
+.bar {
+  height: 16px;
+  width: 0%;
+  background: linear-gradient(90deg,#38bdf8,#0ea5e9);
+}
+
+#status {
+  margin-top: 12px;
+  font-size: 14px;
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+  <h2>Secure Verification</h2>
+  <p>Click to verify your session</p>
+
+  <button id="btn" onclick="start()">Verify</button>
+
+  <div class="progress" id="progress">
+    <div class="bar" id="bar"></div>
+  </div>
+
+  <div id="status">Initializing...</div>
+</div>
+
+<script>
+function start() {
+  document.getElementById("btn").disabled = true;
+  document.getElementById("progress").style.display = "block";
+  document.getElementById("status").style.display = "block";
+
+  let bar = document.getElementById("bar");
+  let status = document.getElementById("status");
+
+  let steps = [
+    "Checking credentials...",
+    "Validating session...",
+    "Syncing data...",
+    "Verification successful ✔"
+  ];
+
+  let width = 0;
+  let i = 0;
+
+  let interval = setInterval(() => {
+    width += 4;
+    bar.style.width = width + "%";
+
+    if (width % 25 === 0 && i < steps.length) {
+      status.innerText = steps[i];
+      i++;
+    }
+
+    if (width >= 100) {
+      clearInterval(interval);
+      launch();
+    }
+  }, 120);
+}
+
+function launch() {
+  setTimeout(() => {
+    // ANTI ERROR 153 — buka video normal
+    window.open(
+      "https://www.youtube.com/watch?v=WuUcBstxQXY",
+      "_blank"
+    );
+
+    document.getElementById("status").innerText =
+      "Verification complete — redirecting...";
+  }, 800);
+}
+</script>
+
+</body>
+</html>
